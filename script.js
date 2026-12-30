@@ -2,10 +2,13 @@ const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 
 if (toggle && nav) {
+  const menuLabel = toggle.textContent;
+  const closeLabel = { en: "Close", sr: "Zatvori", el: "Κλείσιμο" }[document.documentElement.lang] || "Затвори";
+
   toggle.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    toggle.textContent = isOpen ? "Затвори" : "Мени";
+    toggle.textContent = isOpen ? closeLabel : menuLabel;
 
     if (!isOpen) {
       document.querySelectorAll(".has-dropdown.open").forEach((wrap) => {
